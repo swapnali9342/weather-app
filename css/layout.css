@@ -1,0 +1,61 @@
+/* ===== layout.css — page shell, bottom navigation, grids ===== */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 16px calc(var(--nav-h) + 48px);
+}
+
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.page-header { margin-bottom: 18px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+
+/* Floating bottom navigation (same on every page) */
+.bottom-nav {
+  position: fixed;
+  left: 50%; bottom: 12px;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: 680px;
+  height: var(--nav-h);
+  display: flex; gap: 4px; padding: 8px;
+  border-radius: 26px;
+  background: rgba(18, 16, 14, 0.82);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  z-index: 50;
+}
+.nav-item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-item svg.icon { font-size: 1.3rem; }
+.nav-item:hover { color: var(--text); }
+.nav-item.active { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+
+/* Large phones and up: UV + Air quality sit side by side */
+@media (min-width: 520px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+}
+
+/* Tablet */
+@media (min-width: 700px) {
+  .page { padding-top: 40px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: 2.4rem; }
+}
+/* Desktop */
+@media (min-width: 1000px) {
+  .page { padding-top: 56px; }
+}
+/* Small phones */
+@media (max-width: 380px) {
+  .nav-item { font-size: 0.65rem; }
+  .page { padding-left: 12px; padding-right: 12px; }
+}
